@@ -45,7 +45,12 @@ p{margin:0}
 header{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:1px solid #123a33}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap;color:#F3EBD7}
-.logo img{height:46px;width:auto;display:block}
+.logo .mark{height:46px;width:46px;display:block}
+.flogo{display:flex;align-items:center;gap:14px;margin-bottom:18px;color:#F3EBD7}
+.flogo .mark{height:64px;width:64px}
+.flogo .wm{display:grid;line-height:1}
+.flogo .wm b{font-family:var(--font-display);font-weight:400;font-size:30px;letter-spacing:.14em}
+.flogo .wm i{font:500 11px var(--font-body);letter-spacing:.42em;color:#E2B95A;font-style:normal;margin-top:6px}
 .logo .wm{display:grid;line-height:1}
 .logo .wm b{font-family:var(--font-display);font-weight:400;font-size:25px;letter-spacing:.14em}
 .logo .wm i{font:500 9.5px var(--font-body);letter-spacing:.42em;color:#E2B95A;font-style:normal;margin-top:5px}
@@ -194,7 +199,7 @@ footer a:hover{color:#fff}
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="SiraNoor Consulting"><img src="assets/logo-icon.png" alt=""><span class="wm"><b>SIRANOOR</b><i>CONSULTING</i></span></a>
+    <a class="logo" href="#top" aria-label="SiraNoor Consulting"><svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 66 A46 46 0 0 1 106 66" fill="none" stroke="#E2B95A" stroke-width="2.2" stroke-linecap="round"/><polygon points="60.0,8.0 63.4,53.7 81.9,40.1 68.3,58.6 114.0,62.0 68.3,65.4 81.9,83.9 63.4,70.3 60.0,116.0 56.6,70.3 38.1,83.9 51.7,65.4 6.0,62.0 51.7,58.6 38.1,40.1 56.6,53.7" fill="#E2B95A"/><polygon points="60.0,8.0 63.4,53.7 81.9,40.1 68.3,58.6 114.0,62.0 68.3,65.4 81.9,83.9 63.4,70.3 60.0,116.0 56.6,70.3 38.1,83.9 51.7,65.4 6.0,62.0 51.7,58.6 38.1,40.1 56.6,53.7" fill="none" stroke="#FFF1C9" stroke-width=".6"/></svg><span class="wm"><b>SIRANOOR</b><i>CONSULTING</i></span></a>
     <nav aria-label="Navigation principale">
       <a class="hide-m" href="#services" data-en="Services">Services</a>
       <a class="hide-m" href="#methode" data-en="Method">Méthode</a>
@@ -438,7 +443,7 @@ footer a:hover{color:#fff}
       <p data-en="Tell us about your dates, your goals and who you want to meet. You will get a reply with a proposed scope.">Indiquez vos dates, vos objectifs et les personnes que vous souhaitez rencontrer. Vous recevrez une réponse avec une proposition de périmètre.</p>
       <div class="direct">
         <span class="mono" data-en="Direct email">Email direct</span>
-        <a href="mailto:sira.diawara@icloud.com">sira.diawara@icloud.com</a>
+        <a href="mailto:contact@siranoorconsulting.com">contact@siranoorconsulting.com</a>
         <span class="mono" style="margin-top:14px">LinkedIn</span>
         <a href="https://www.linkedin.com/in/siranoor-diawara-80a9091a3" target="_blank" rel="noopener" style="font-size:20px">linkedin.com/in/siranoor-diawara</a>
         <span class="mono" style="margin-top:14px" data-en="Based in">Basée à</span>
@@ -468,7 +473,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <img src="assets/logo-full.png" alt="SiraNoor Consulting" style="width:260px;max-width:100%;height:auto;display:block;margin:0 0 16px">
+        <div class="flogo" aria-label="SiraNoor Consulting"><svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 66 A46 46 0 0 1 106 66" fill="none" stroke="#E2B95A" stroke-width="2.2" stroke-linecap="round"/><polygon points="60.0,8.0 63.4,53.7 81.9,40.1 68.3,58.6 114.0,62.0 68.3,65.4 81.9,83.9 63.4,70.3 60.0,116.0 56.6,70.3 38.1,83.9 51.7,65.4 6.0,62.0 51.7,58.6 38.1,40.1 56.6,53.7" fill="#E2B95A"/><polygon points="60.0,8.0 63.4,53.7 81.9,40.1 68.3,58.6 114.0,62.0 68.3,65.4 81.9,83.9 63.4,70.3 60.0,116.0 56.6,70.3 38.1,83.9 51.7,65.4 6.0,62.0 51.7,58.6 38.1,40.1 56.6,53.7" fill="none" stroke="#FFF1C9" stroke-width=".6"/></svg><span class="wm"><b>SIRANOOR</b><i>CONSULTING</i></span></div>
         <p class="slogan" data-en="Your local partner in Geneva.">Votre relais à Genève.</p>
         <p data-en="Independent practice offering administrative support, introductions, representation and political analysis.">Cabinet indépendant de services administratifs, de mises en relation, de représentation et d'analyse politique.</p>
       </div>
@@ -481,7 +486,7 @@ footer a:hover{color:#fff}
       </div>
       <div>
         <h4>Contact</h4>
-        <a href="mailto:sira.diawara@icloud.com">sira.diawara@icloud.com</a>
+        <a href="mailto:contact@siranoorconsulting.com">contact@siranoorconsulting.com</a>
         <a href="https://www.linkedin.com/in/siranoor-diawara-80a9091a3" target="_blank" rel="noopener">LinkedIn</a>
         <span data-en="Geneva, Switzerland">Genève, Suisse</span>
       </div>
@@ -532,8 +537,8 @@ footer a:hover{color:#fff}
     var type=document.getElementById("f-type").value;
     var subject=encodeURIComponent("Demande : "+type);
     var body=encodeURIComponent(msg+"\n\n"+name+(org?" ("+org+")":""));
-    var url="mailto:sira.diawara@icloud.com?subject="+subject+"&body="+body;
-    out.textContent= cur==="en" ? "Your email app should open. If not, write to sira.diawara@icloud.com." : "Votre application de messagerie devrait s'ouvrir. Sinon, écrivez à sira.diawara@icloud.com.";
+    var url="mailto:contact@siranoorconsulting.com?subject="+subject+"&body="+body;
+    out.textContent= cur==="en" ? "Your email app should open. If not, write to contact@siranoorconsulting.com." : "Votre application de messagerie devrait s'ouvrir. Sinon, écrivez à contact@siranoorconsulting.com.";
     window.location.href=url;
   });
 })();
