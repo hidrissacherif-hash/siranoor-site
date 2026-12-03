@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiraNoor Consulting</title>
+<meta name="description" content="SiraNoor Consulting : conciergerie administrative, mises en relation, représentation et analyse politique. Genève et Afrique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a diplomatic briefing note. Mono reference labels, serif headlines with one italic word, numbered sections. */
+:root{
+  --bg:#F2F4F3;
+  --paper:#FFFFFF;
+  --ink:#0E2420;
+  --muted:#52625F;
+  --line:#D3DBD8;
+  --accent:#B8862B;
+  --deep:#01211C;
+  --on-deep:#EAF0EE;
+  --font-display:"Newsreader","Georgia",serif;
+  --font-body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"IBM Plex Mono","Courier New",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.015em}
+h3{font-size:25px;line-height:1.2}
+em{font-style:italic;color:var(--accent)}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:1px solid #123a33}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap;color:#F3EBD7}
+.logo img{height:46px;width:auto;display:block}
+.logo .wm{display:grid;line-height:1}
+.logo .wm b{font-family:var(--font-display);font-weight:400;font-size:25px;letter-spacing:.14em}
+.logo .wm i{font:500 9.5px var(--font-body);letter-spacing:.42em;color:#E2B95A;font-style:normal;margin-top:5px}
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none;font-size:15px;color:#BFD0CC}
+nav a:hover{color:#fff}
+nav a.btn{color:#16120A}
+.lang{display:flex;border:1px solid #2C4744;border-radius:99px;overflow:hidden}
+.lang button{font:500 12px var(--font-mono);letter-spacing:.06em;border:0;background:none;color:#BFD0CC;padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#E2B95A;color:#16120A}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:3px;background:var(--deep);color:var(--on-deep);border:1px solid var(--deep);transition:transform .15s,background .15s;cursor:pointer;font-family:var(--font-body)}
+.btn:hover{background:#1c3a37;transform:translateY(-1px)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#16120A}
+.btn.gold:hover{background:#cc9733}
+.menu-note{display:none}
+
+/* hero */
+.hero{padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:start}
+.hero h1{margin:22px 0 26px}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.note{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--deep);padding:26px 26px 22px;box-shadow:0 18px 40px -28px rgba(15,36,34,.45)}
+.note dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.note dt{font:500 12px var(--font-mono);letter-spacing:.08em;color:var(--muted);padding-top:3px}
+.note dd{margin:0}
+.note hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.note .pts{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.note .pts li{display:grid;grid-template-columns:24px 1fr}
+.note .pts li::before{content:"\2192";color:var(--accent)}
+.stamp{margin-top:16px;display:flex;justify-content:space-between;gap:12px}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:48px;align-items:start}
+.sec-head .mono{padding-top:12px}
+.dark{background:var(--deep);color:var(--on-deep);border-top:0}
+.dark .mono{color:#8FA5A1}
+.dark p,.dark li{color:#BFD0CC}
+
+.issues{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);background:var(--paper)}
+.issue{padding:30px 30px 32px;border-bottom:1px solid var(--line)}
+.issue:nth-child(odd){border-right:1px solid var(--line)}
+.issue:nth-last-child(-n+2){border-bottom:0}
+.issue .mono{color:var(--accent)}
+.issue p{margin-top:10px;font-family:var(--font-display);font-size:23px;line-height:1.3}
+
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+.step{padding:26px 22px 28px;border-left:1px solid #2C4744;position:relative}
+.step:first-child{border-left:0;padding-left:0}
+.step .mono{color:var(--accent)}
+.step h3{font-size:22px;margin:10px 0 8px;color:#fff}
+.step p{font-size:15px}
+.cadence{margin-top:36px;padding-top:24px;border-top:1px solid #2C4744;max-width:46em}
+
+.offers{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);padding:30px 28px 28px;display:flex;flex-direction:column;gap:14px}
+.card:hover{border-color:var(--ink)}
+.card .mono{color:var(--accent)}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.card li{display:grid;grid-template-columns:18px 1fr;color:var(--muted)}
+.card li::before{content:"+";color:var(--accent);font-family:var(--font-mono)}
+.card .for{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+.card .for b{color:var(--ink);font-weight:600}
+
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.why div{border-top:2px solid var(--ink);padding-top:14px}
+.why h3{font-size:20px;margin:6px 0 8px}
+.why p{font-size:15px;color:var(--muted)}
+
+.cv{display:grid;gap:0}
+.row{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:26px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:24px}
+.row .org{color:var(--muted);font-size:15.5px;margin:2px 0 10px}
+.row ul{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px;display:grid;gap:6px}
+
+.about{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+.portrait{aspect-ratio:4/5;background:var(--deep);color:var(--accent);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait span{font-family:var(--font-display);font-size:150px;font-style:italic;line-height:1}
+.portrait i{position:absolute;left:16px;bottom:14px;font:500 11px var(--font-mono);letter-spacing:.1em;color:#8FA5A1;font-style:normal;text-transform:uppercase}
+blockquote{margin:0 0 24px;font-family:var(--font-display);font-size:clamp(24px,3vw,32px);line-height:1.25}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.values div{border-top:2px solid var(--accent);padding-top:12px}
+.values h3{font-size:20px;margin-bottom:6px}
+.values p{font-size:15px;color:var(--muted)}
+.langs{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.langs span{border:1px solid var(--line);background:var(--paper);padding:5px 12px;border-radius:99px;font-size:14px}
+
+.research{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.research p+p{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid #2C4744;padding:6px 10px;color:#BFD0CC}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:3px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.direct{margin-top:26px;display:grid;gap:6px}
+.direct a{font-family:var(--font-display);font-size:26px;text-decoration:none;border-bottom:1px solid var(--accent);justify-self:start;word-break:break-all}
+.msg{font-size:14px;color:var(--muted);min-height:1.4em}
+
+footer{background:var(--deep);color:#BFD0CC;padding:56px 0 36px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{font:500 12px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#8FA5A1;margin:0 0 12px}
+footer a{text-decoration:none;display:block;margin-bottom:6px}
+footer a:hover{color:#fff}
+.slogan{font-family:var(--font-display);font-size:26px;color:#fff;margin-bottom:10px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid #2C4744;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#8FA5A1;font-size:13.5px}
+.legal a{display:inline;color:#E4C98A;border-bottom:1px solid #6b5521}
+.disclaimer{margin-top:14px;font-size:13px;color:#8FA5A1;max-width:60em}
+
+@media (max-width:980px){
+  nav a.hide-m{display:none}
+  .hero-grid,.about,.research,.contact{grid-template-columns:1fr;gap:36px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .sec-head .mono{padding-top:0}
+  .offers{grid-template-columns:1fr}
+  .loop{grid-template-columns:1fr 1fr}
+  .step,.step:first-child{border-left:0;padding:22px 0;border-top:1px solid #2C4744}
+  .why{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .portrait{max-width:300px}
+  .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .issues{grid-template-columns:1fr}
+  .issue:nth-child(odd){border-right:0}
+  .issue:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .loop,.why,.values{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .hero{padding:44px 0 56px}
+  nav .btn{display:none}
+  .logo span{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="SiraNoor Consulting"><img src="assets/logo-icon.png" alt=""><span class="wm"><b>SIRANOOR</b><i>CONSULTING</i></span></a>
+    <nav aria-label="Navigation principale">
+      <a class="hide-m" href="#services" data-en="Services">Services</a>
+      <a class="hide-m" href="#methode" data-en="Method">Méthode</a>
+      <a class="hide-m" href="#parcours" data-en="Background">Parcours</a>
+      <a class="hide-m" href="#apropos" data-en="About">À propos</a>
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn gold" href="#contact" data-en="Book a call">Réserver un échange</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="mono" data-en="Independent practice · Geneva · Africa">Cabinet indépendant · Genève · Afrique</p>
+      <h1 data-en="Your local partner in Geneva, *from arrival to the meeting.*">Votre relais à Genève, *de l'arrivée au rendez-vous.*</h1>
+      <p class="lead" data-en="Administrative support, introductions, representation and political analysis for business leaders working with Geneva and Africa. One contact who speaks your language.">Services administratifs, mises en relation, représentation et analyse politique pour les dirigeants et hommes d'affaires qui travaillent avec Genève et l'Afrique. Un interlocuteur qui parle votre langue.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact" data-en="Plan my stay in Geneva">Préparer mon séjour à Genève</a>
+        <a class="btn ghost" href="#services" data-en="See the services">Voir les services</a>
+      </div>
+    </div>
+    <aside class="note" aria-label="Exemple de fiche de mission">
+      <p class="mono" data-en="Mission sheet · example">Fiche de mission · exemple</p>
+      <hr>
+      <dl>
+        <dt data-en="FOR">POUR</dt><dd data-en="Business leader, 3 days in Geneva">Dirigeant, 3 jours à Genève</dd>
+        <dt data-en="FROM">DE</dt><dd>SiraNoor Consulting</dd>
+        <dt data-en="GOAL">OBJECTIF</dt><dd data-en="Meet the right people, without losing time">Rencontrer les bons interlocuteurs, sans perdre de temps</dd>
+      </dl>
+      <hr>
+      <ul class="pts">
+        <li data-en="Agenda, access and logistics organised before you land.">Agenda, accès et logistique organisés avant votre arrivée.</li>
+        <li data-en="The right contacts, introduced in your language.">Les bons contacts, présentés dans votre langue.</li>
+        <li data-en="A written follow-up after each meeting.">Un compte rendu écrit après chaque rendez-vous.</li>
+      </ul>
+      <div class="stamp mono"><span data-en="One contact">Un interlocuteur</span><span data-en="Full discretion">Discrétion totale</span></div>
+    </aside>
+  </div>
+</div>
+
+<!-- ENJEUX -->
+<section aria-labelledby="h-enjeux">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono" data-en="01 · The challenge">01 · Les enjeux</p>
+      <h2 id="h-enjeux" data-en="Geneva opens doors, *if you know which ones.*">Genève ouvre des portes, *encore faut-il savoir lesquelles.*</h2>
+    </div>
+    <div class="issues">
+      <div class="issue"><span class="mono">01</span><p data-en="Little time on site, too many administrative steps.">Peu de temps sur place, trop de démarches à gérer.</p></div>
+      <div class="issue"><span class="mono">02</span><p data-en="The right contacts are hard to identify from abroad.">Les bons interlocuteurs sont difficiles à identifier depuis l'étranger.</p></div>
+      <div class="issue"><span class="mono">03</span><p data-en="Languages, codes and habits differ from one institution to the next.">Langues, codes et usages varient d'une institution à l'autre.</p></div>
+      <div class="issue"><span class="mono">04</span><p data-en="Once the trip is over, follow-up gets lost.">Une fois le voyage terminé, le suivi se perd.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="h-services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono" data-en="02 · Services">02 · Services</p>
+      <h2 id="h-services" data-en="Four ways to *be supported.*">Quatre façons d'être *accompagné.*</h2>
+    </div>
+    <div class="offers">
+      <article class="card">
+        <span class="mono" data-en="Service A">Offre A</span>
+        <h3 data-en="Administrative Concierge">Conciergerie administrative</h3>
+        <p data-en="Everything that makes a stay in Geneva smooth, handled before and during your visit.">Tout ce qui rend un séjour à Genève fluide, géré avant et pendant votre visite.</p>
+        <ul>
+          <li data-en="Organisation of your stay and meeting agenda">Organisation du séjour et de l'agenda de rendez-vous</li>
+          <li data-en="Reception, local coordination and administrative errands">Accueil, coordination locale et démarches administratives</li>
+          <li data-en="Document preparation and translation (FR, EN, ES)">Préparation de documents et traductions (FR, EN, ES)</li>
+        </ul>
+        <p class="for"><b data-en="For:">Pour :</b> <span data-en="business leaders, delegations and executives on short assignments.">dirigeants, délégations et cadres en mission courte.</span></p>
+      </article>
+      <article class="card">
+        <span class="mono" data-en="Service B">Offre B</span>
+        <h3 data-en="Introductions">Mises en relation</h3>
+        <p data-en="Direct access to the people who matter in Geneva, prepared in advance so the first meeting counts.">Un accès direct aux personnes qui comptent à Genève, préparé en amont pour que le premier rendez-vous compte.</p>
+        <ul>
+          <li data-en="Mapping of relevant organisations and decision makers">Cartographie des organisations et décideurs pertinents</li>
+          <li data-en="Introductions to international organisations, NGOs and companies">Introductions auprès d'organisations internationales, d'ONG et d'entreprises</li>
+          <li data-en="Briefing on each counterpart before the meeting">Briefing sur chaque interlocuteur avant la rencontre</li>
+        </ul>
+        <p class="for"><b data-en="For:">Pour :</b> <span data-en="companies and institutions seeking partners, contacts or visibility in Geneva.">entreprises et institutions qui cherchent des partenaires, des contacts ou de la visibilité à Genève.</span></p>
+      </article>
+      <article class="card">
+        <span class="mono" data-en="Service C">Offre C</span>
+        <h3 data-en="Representation & Follow-up">Représentation et suivi</h3>
+        <p data-en="A trusted person who attends, speaks for you when needed and keeps the thread after you leave.">Une personne de confiance qui assiste, vous représente au besoin et garde le fil après votre départ.</p>
+        <ul>
+          <li data-en="Accompaniment or representation in meetings">Accompagnement ou représentation en réunion</li>
+          <li data-en="Written reports and talking points">Comptes rendus écrits et éléments de langage</li>
+          <li data-en="Follow-up of exchanges until the next step">Suivi des échanges jusqu'à la prochaine étape</li>
+        </ul>
+        <p class="for"><b data-en="For:">Pour :</b> <span data-en="leaders who cannot be in Geneva every time and need a reliable relay.">dirigeants qui ne peuvent pas être à Genève à chaque fois et ont besoin d'un relais fiable.</span></p>
+      </article>
+      <article class="card">
+        <span class="mono" data-en="Service D">Offre D</span>
+        <h3 data-en="Analysis & Briefings">Analyse et briefings</h3>
+        <p data-en="Political and security reading of Central and West Africa, written for people who have to decide before a meeting or a project.">Lecture politique et sécuritaire de l'Afrique centrale et de l'Ouest, rédigée pour ceux qui doivent décider avant un rendez-vous ou un projet.</p>
+        <ul>
+          <li data-en="Country and context notes">Notes de contexte pays</li>
+          <li data-en="Briefings and talking points for high-level meetings">Briefings et talking points pour réunions de haut niveau</li>
+          <li data-en="Project proposals aligned with the SDGs">Propositions de projet alignées sur les ODD</li>
+        </ul>
+        <p class="for"><b data-en="For:">Pour :</b> <span data-en="companies, institutions and NGOs entering or operating in the region.">entreprises, institutions et ONG qui s'implantent ou opèrent dans la région.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHODE -->
+<section id="methode" class="dark" aria-labelledby="h-methode">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono" data-en="03 · Method">03 · Méthode</p>
+      <h2 id="h-methode" data-en="A clear loop, a *deliverable* at each stage.">Une boucle claire, un *livrable* à chaque étape.</h2>
+    </div>
+    <div class="loop">
+      <div class="step"><span class="mono">01</span><h3 data-en="Understand">Comprendre</h3><p data-en="Your goals, dates and constraints. Deliverable: mission sheet.">Vos objectifs, vos dates, vos contraintes. Livrable : fiche de mission.</p></div>
+      <div class="step"><span class="mono">02</span><h3 data-en="Prepare">Préparer</h3><p data-en="Logistics, access, context notes. Deliverable: stay plan.">Logistique, accès, notes de contexte. Livrable : programme du séjour.</p></div>
+      <div class="step"><span class="mono">03</span><h3 data-en="Introduce">Introduire</h3><p data-en="Contacts approached and briefed. Deliverable: contact sheets.">Contacts sollicités et briefés. Livrable : fiches interlocuteurs.</p></div>
+      <div class="step"><span class="mono">04</span><h3 data-en="Accompany">Accompagner</h3><p data-en="Present or representing you on the ground. Deliverable: live coordination.">Présente ou vous représentant sur place. Livrable : coordination en direct.</p></div>
+      <div class="step"><span class="mono">05</span><h3 data-en="Follow up">Suivre</h3><p data-en="What was said, what comes next. Deliverable: meeting report.">Ce qui a été dit, ce qui suit. Livrable : compte rendu de rencontre.</p></div>
+    </div>
+    <p class="cadence" data-en="Each mission has a set scope and calendar: a single visit, a recurring stay or ongoing representation, depending on the need.">Chaque mission a un périmètre et un calendrier définis : une visite ponctuelle, des séjours récurrents ou une représentation continue, selon le besoin.</p>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono" data-en="04 · Why work with us">04 · Pourquoi nous confier</p>
+      <h2 id="h-why" data-en="Local presence, *institutional* standards.">Une présence locale, des standards *institutionnels.*</h2>
+    </div>
+    <div class="why">
+      <div><span class="mono">01</span><h3 data-en="Based in Geneva">Basée à Genève</h3><p data-en="Studied and lives in the city. Knows its circuits first hand.">Y a étudié et y vit. Connaît ses circuits de l'intérieur.</p></div>
+      <div><span class="mono">02</span><h3 data-en="Active network">Réseau actif</h3><p data-en="Established relations with business leaders who travel to Geneva.">Des relations établies avec des dirigeants et hommes d'affaires qui se rendent à Genève.</p></div>
+      <div><span class="mono">03</span><h3 data-en="UN experience">Expérience ONU</h3><p data-en="Analysis written at the UN Secretariat in New York: protocol, writing, rigour.">Analyses rédigées au Secrétariat de l'ONU à New York : protocole, rédaction, rigueur.</p></div>
+      <div><span class="mono">04</span><h3 data-en="Six languages">Six langues</h3><p data-en="French, English, Spanish, Bambara, Maninka and Dioula.">Français, anglais, espagnol, bambara, maninka et dioula.</p></div>
+      <div><span class="mono">05</span><h3 data-en="Discretion">Discrétion</h3><p data-en="Your agenda and your contacts stay confidential.">Votre agenda et vos contacts restent confidentiels.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours" aria-labelledby="h-parcours">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono" data-en="05 · Background">05 · Parcours</p>
+      <h2 id="h-parcours" data-en="Where the *trust* comes from.">D'où vient *la confiance.*</h2>
+    </div>
+    <div class="cv">
+      <div class="row">
+        <p class="mono" data-en="Nov 2025 to Mar 2026 · New York">Nov. 2025 à mars 2026 · New York</p>
+        <div><h3 data-en="Political Affairs Intern, DRC Integrated Team">Stagiaire en affaires politiques, équipe intégrée RDC</h3><p class="org" data-en="United Nations Secretariat, Department of Political and Peacebuilding Affairs (DPPA)">Secrétariat des Nations Unies, Département des affaires politiques et de la consolidation de la paix (DPPA)</p>
+        <ul>
+          <li data-en="Political and security analysis on the DRC for DPO leadership and the Security Council.">Analyses politiques et sécuritaires sur la RDC pour la direction du DPO et le Conseil de sécurité.</li>
+          <li data-en="Drafting of cables and communications between Headquarters and MONUSCO.">Rédaction de câbles et de communications entre le Siège et la MONUSCO.</li>
+          <li data-en="Briefings, talking points and background notes for high-level meetings.">Briefings, talking points et notes de contexte pour des réunions de haut niveau.</li>
+        </ul></div>
+      </div>
+      <div class="row">
+        <p class="mono" data-en="Jul to Sep 2025 · Abidjan">Juil. à sept. 2025 · Abidjan</p>
+        <div><h3 data-en="Project Management Intern, Community Development and Gender">Stagiaire en gestion de projet, développement communautaire et genre</h3><p class="org">CARE International, Côte d'Ivoire / Guinée</p>
+        <ul>
+          <li data-en="Support to the rollout and monitoring of village savings and credit associations.">Appui au déploiement et au suivi des associations villageoises d'épargne et de crédit.</li>
+          <li data-en="Design and delivery of field surveys on gender dynamics.">Conception et réalisation d'enquêtes de terrain sur les dynamiques de genre.</li>
+        </ul></div>
+      </div>
+      <div class="row">
+        <p class="mono" data-en="Sep 2021 to present · Paris / Bamako">Sept. 2021 à aujourd'hui · Paris / Bamako</p>
+        <div><h3 data-en="Co-lead and Coordinator">Co-responsable et coordinatrice</h3><p class="org" data-en="EPJM, Association for Patriotic Awakening of Malian Youth">EPJM, Association de l'Éveil Patriotique pour la Jeunesse Malienne</p>
+        <ul>
+          <li data-en="Civic engagement initiatives: debates, forums, civic education.">Initiatives d'engagement citoyen : débats, forums, éducation civique.</li>
+          <li data-en="Actions on gender equality, public health and the environment; digital communication strategy.">Actions sur l'égalité de genre, la santé publique et l'environnement ; stratégie de communication digitale.</li>
+        </ul></div>
+      </div>
+      <div class="row">
+        <p class="mono" data-en="2021 to 2026 · Geneva">2021 à 2026 · Genève</p>
+        <div><h3 data-en="Master and Bachelor in Political Science">Master et Bachelor en science politique</h3><p class="org" data-en="University of Geneva">Université de Genève</p>
+        <ul>
+          <li data-en="Master: international relations, comparative politics and public policy.">Master : relations internationales, politique comparée et politiques publiques.</li>
+          <li data-en="Bachelor: development economics, economic history, political sociology.">Bachelor : économie du développement, histoire économique, sociologie politique.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div class="portrait" role="img" aria-label="Monogramme SiraNoor"><span>S</span><i>SiraNoor · Genève</i></div>
+    <div>
+      <p class="mono" data-en="06 · Founder">06 · Fondatrice</p>
+      <h2 id="h-about" style="margin:14px 0 24px" data-en="Sira Diawara, *founder.*">Sira Diawara, *fondatrice.*</h2>
+      <blockquote data-en="A successful stay is prepared before arrival and continues after departure.">Un séjour réussi se prépare avant l'arrivée et se prolonge après le départ.</blockquote>
+      <p data-en="Sira is based in Geneva, where she completed a Master in Political Science at the University of Geneva. She has worked at the United Nations Secretariat in New York and with CARE in Côte d'Ivoire and Guinea. Her work covers political analysis on the DRC and field programmes on gender and financial inclusion. Business leaders passing through Geneva already turn to her for introductions and local support. SiraNoor Consulting gives that role a clear framework.">Sira est basée à Genève, où elle a réalisé son master en science politique à l'Université de Genève. Elle a travaillé au Secrétariat des Nations Unies à New York et avec CARE en Côte d'Ivoire et en Guinée. Son travail couvre l'analyse politique sur la RDC et des programmes de terrain sur le genre et l'inclusion financière. Des dirigeants et hommes d'affaires de passage à Genève font déjà appel à elle pour des mises en relation et un appui local. SiraNoor Consulting donne un cadre clair à ce rôle.</p>
+      <div class="values">
+        <div><h3 data-en="Reliability">Fiabilité</h3><p data-en="What is promised is done, on time.">Ce qui est promis est fait, à l'heure.</p></div>
+        <div><h3 data-en="Discretion">Discrétion</h3><p data-en="Sensitive matters handled with care.">Les sujets sensibles traités avec soin.</p></div>
+        <div><h3 data-en="Judgement">Discernement</h3><p data-en="Knowing who to introduce, and when.">Savoir qui présenter, et quand.</p></div>
+      </div>
+      <div class="langs" aria-label="Langues">
+        <span data-en="French (native)">Français (natif)</span><span data-en="English (professional)">Anglais (professionnel)</span><span data-en="Spanish (intermediate)">Espagnol (intermédiaire)</span><span>Bambara</span><span>Maninka</span><span>Dioula</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECHERCHE -->
+<section class="dark" aria-labelledby="h-rech">
+  <div class="wrap research">
+    <div>
+      <p class="mono" data-en="07 · Geneva">07 · Genève</p>
+      <h2 id="h-rech" style="margin-top:14px" data-en="A city where *everyone* meets.">Une ville où *tout le monde* se rencontre.</h2>
+    </div>
+    <div>
+      <p data-en="Geneva brings together international organisations, permanent missions, NGOs, banks and companies. For a visitor, the difficulty is not the lack of contacts. It is knowing who to meet, in what order, and how to approach them.">Genève réunit des organisations internationales, des missions permanentes, des ONG, des banques et des entreprises. Pour un visiteur, la difficulté n'est pas le manque de contacts. C'est de savoir qui rencontrer, dans quel ordre et comment les aborder.</p>
+      <p data-en="That is the work of SiraNoor Consulting: open the right doors and make sure each meeting leads somewhere.">C'est le travail de SiraNoor Consulting : ouvrir les bonnes portes et faire en sorte que chaque rencontre mène quelque part.</p>
+      <div class="chips"><span data-en="International organisations">Organisations internationales</span><span data-en="Permanent missions">Missions permanentes</span><span>ONG</span><span data-en="Companies">Entreprises</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="h-contact">
+  <div class="wrap contact">
+    <div>
+      <p class="mono" data-en="08 · Contact">08 · Contact</p>
+      <h2 id="h-contact" style="margin:14px 0 22px" data-en="Coming to Geneva? *Prepare it with us.*">Un séjour à Genève ? *Préparons-le ensemble.*</h2>
+      <p data-en="Tell us about your dates, your goals and who you want to meet. You will get a reply with a proposed scope.">Indiquez vos dates, vos objectifs et les personnes que vous souhaitez rencontrer. Vous recevrez une réponse avec une proposition de périmètre.</p>
+      <div class="direct">
+        <span class="mono" data-en="Direct email">Email direct</span>
+        <a href="mailto:sira.diawara@icloud.com">sira.diawara@icloud.com</a>
+        <span class="mono" style="margin-top:14px">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/siranoor-diawara-80a9091a3" target="_blank" rel="noopener" style="font-size:20px">linkedin.com/in/siranoor-diawara</a>
+        <span class="mono" style="margin-top:14px" data-en="Based in">Basée à</span>
+        <span data-en="Geneva, Switzerland.">Genève, Suisse.</span>
+      </div>
+    </div>
+    <form id="cform" novalidate>
+      <label for="f-name"><span data-en="Name">Nom</span><input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-org"><span data-en="Organisation">Organisation</span><input id="f-org" name="org" autocomplete="organization"></label>
+      <label for="f-type"><span data-en="Type of need">Type de besoin</span>
+        <select id="f-type" name="type">
+          <option value="Conciergerie administrative" data-en="Administrative concierge">Conciergerie administrative</option>
+          <option value="Mise en relation" data-en="Introductions">Mise en relation</option>
+          <option value="Représentation et suivi" data-en="Representation and follow-up">Représentation et suivi</option>
+          <option value="Analyse et briefings" data-en="Analysis and briefings">Analyse et briefings</option>
+          <option value="Autre" data-en="Other">Autre</option>
+        </select></label>
+      <label for="f-msg"><span data-en="Your message">Votre message</span><textarea id="f-msg" name="msg" required></textarea></label>
+      <button class="btn gold" type="submit" data-en="Prepare my email">Préparer mon email</button>
+      <p class="msg" id="fmsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img src="assets/logo-full.png" alt="SiraNoor Consulting" style="width:260px;max-width:100%;height:auto;display:block;margin:0 0 16px">
+        <p class="slogan" data-en="Your local partner in Geneva.">Votre relais à Genève.</p>
+        <p data-en="Independent practice offering administrative support, introductions, representation and political analysis.">Cabinet indépendant de services administratifs, de mises en relation, de représentation et d'analyse politique.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#services" data-en="Services">Services</a>
+        <a href="#methode" data-en="Method">Méthode</a>
+        <a href="#parcours" data-en="Background">Parcours</a>
+        <a href="#apropos" data-en="About">À propos</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:sira.diawara@icloud.com">sira.diawara@icloud.com</a>
+        <a href="https://www.linkedin.com/in/siranoor-diawara-80a9091a3" target="_blank" rel="noopener">LinkedIn</a>
+        <span data-en="Geneva, Switzerland">Genève, Suisse</span>
+      </div>
+    </div>
+    <p class="disclaimer" data-en="SiraNoor Consulting is an independent practice. It is not affiliated with, and does not speak on behalf of, any organisation named on this site. It does not provide legal, tax or regulated financial advice.">SiraNoor Consulting est un cabinet indépendant. Il n'est affilié à aucune des organisations citées sur ce site et ne s'exprime pas en leur nom. Il ne fournit pas de conseil juridique, fiscal ou financier réglementé.</p>
+    <div class="legal">
+      <span>© 2026 SiraNoor Consulting</span>
+      <span><span data-en="Website designed by">Site conçu par</span> <a href="https://hchconsulting.services" target="_blank" rel="noopener">HCH Consulting &amp; Strategy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cur="fr";
+  function fmt(s){return s.replace(/\*([^*]+)\*/g,"<em>$1</em>");}
+  var nodes=[].slice.call(document.querySelectorAll("[data-en]"));
+  nodes.forEach(function(n){n.setAttribute("data-fr",n.innerHTML);});
+  function setLang(l){
+    cur=l;
+    document.documentElement.lang=l;
+    nodes.forEach(function(n){
+      n.innerHTML= l==="en" ? fmt(n.getAttribute("data-en")) : n.getAttribute("data-fr");
+    });
+    [].forEach.call(document.querySelectorAll(".lang button"),function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===l ? "true":"false");
+    });
+    document.getElementById("fmsg").textContent="";
+    try{localStorage.setItem("sn-lang",l);}catch(e){}
+  }
+  // French source text uses *word* markers for italics: convert once
+  nodes.forEach(function(n){
+    if(n.tagName!=="OPTION"){n.innerHTML=fmt(n.innerHTML);n.setAttribute("data-fr",n.innerHTML);}
+  });
+  [].forEach.call(document.querySelectorAll(".lang button"),function(b){
+    b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});
+  });
+  var saved=null;try{saved=localStorage.getItem("sn-lang");}catch(e){}
+  if(saved==="en"){setLang("en");}
+
+  document.getElementById("cform").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("f-name").value.trim();
+    var msg=document.getElementById("f-msg").value.trim();
+    var out=document.getElementById("fmsg");
+    if(!name||!msg){out.textContent= cur==="en" ? "Please add your name and a message." : "Merci d'indiquer votre nom et un message.";return;}
+    var org=document.getElementById("f-org").value.trim();
+    var type=document.getElementById("f-type").value;
+    var subject=encodeURIComponent("Demande : "+type);
+    var body=encodeURIComponent(msg+"\n\n"+name+(org?" ("+org+")":""));
+    var url="mailto:sira.diawara@icloud.com?subject="+subject+"&body="+body;
+    out.textContent= cur==="en" ? "Your email app should open. If not, write to sira.diawara@icloud.com." : "Votre application de messagerie devrait s'ouvrir. Sinon, écrivez à sira.diawara@icloud.com.";
+    window.location.href=url;
+  });
+})();
+</script>
+</body>
+</html>
